@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 💜</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(
+        135deg, #e6d5fa, #cbb6f0, #f8d6e8
+    );
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
+
+#fireworks, #hearts {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#fireworks {
+    z-index: 2;
+}
+
+#hearts {
+    z-index: 1;
+    overflow: hidden;
+}
+
+.card {
+    position: relative;
+    z-index: 3;
+    width: min(88vw, 600px);
+    min-height: min(75vh, 760px);
+    padding: 45px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 25px;
+    background: rgba(255, 248, 255, 0.88);
+    border: 2px solid rgba(255,255,255,0.8);
+    box-shadow: 0 15px 60px rgba(95, 56, 135, 0.25);
+    backdrop-filter: blur(8px);
+}
+
+#greeting {
+    color: #7945a5;
+    font-size: clamp(42px, 8vw, 78px);
+    line-height: 1.2;
+    text-shadow: 0 0 18px #d7a7ff;
+    animation: appear 1.8s ease both;
+}
+
+.letter {
+    display: inline-block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+#nextButton {
+    margin-top: 35px;
+    padding: 13px 38px;
+    font-size: 22px;
+    font-family: Georgia, serif;
+    color: white;
+    background: linear-gradient(135deg, #a16ad5, #d979ae);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(150, 75, 180, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s, transform 0.3s;
+}
+
+#nextButton.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+#nextButton:hover {
+    transform: scale(1.08);
+}
+
+#message {
+    display: none;
+    color: #714487;
+    font-size: clamp(20px, 4vw, 29px);
+    line-height: 1.7;
+    animation: reveal 1.5s ease both;
+}
+
+#message h2 {
+    color: #b14d88;
+    font-size: 1.5em;
+    margin: 0 0 20px;
+}
+
+#message p {
+    margin: 0;
+}
+
+#message .love {
+    color: #c14e8e;
+    font-weight: bold;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -50px;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        width: 92vw;
+        min-height: 75vh;
+        padding: 30px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+<div id="hearts"></div>
+
+<div class="card">
+
+    <div id="greeting"></div>
+
+    <button id="nextButton">Next? 💌</button>
+
+    <div id="message">
+        <h2>5 years? Already? 💜</h2>
+
+        <p>
+            I enjoyed so much of your company to the point
+            that I couldn't notice the time that passed by.
+            <br><br>
+            What a wonderful ride it has been.
+            <br><br>
+            Here's to us making our wishes come true.
+            <br><br>
+            <span class="love">I love you!</span>
+            <br>
+            Happy New Year! 💗
+        </p>
+    </div>
+
+</div>
+
+<script>
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+const greeting = document.getElementById("greeting");
+const nextButton = document.getElementById("nextButton");
+const message = document.getElementById("message");
+
+const colors = [
+    "#ff69b4",
+    "#d896ff",
+    "#ffd700",
+    "#ffffff",
+    "#ff9ed2",
+    "#b388ff"
+];
+
+let particles = [];
+let width, height;
+let showMessage = false;
+
+function resize() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = width;
+    canvas.height = height;
+}
+
+window.addEventListener("resize", resize);
+resize();
+
+function random(min, max) {
+    return Math.random() * (max - min) + min;
+}
+
+function randomColor() {
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+
+// Create the greeting with individual letters
+function createGreeting() {
+    const words = ["Happy", "New", "Year"];
+
+    words.forEach((word, index) => {
+        if (index > 0) {
+            greeting.appendChild(document.createElement("br"));
+        }
+
+        for (const character of word) {
+            const span = document.createElement("span");
+            span.className = "letter";
+            span.textContent = character;
+            greeting.appendChild(span);
+        }
+    });
+}
+
+createGreeting();
+
+// Floating background hearts
+function createFloatingHeart() {
+    const heart = document.createElement("span");
+
+    heart.className = "floating-heart";
+    heart.textContent = "♥";
+    heart.style.left = random(0, 100) + "vw";
+    heart.style.fontSize = random(15, 38) + "px";
+    heart.style.color = randomColor();
+    heart.style.animationDuration = random(6, 12) + "s";
+
+    document.getElementById("hearts").appendChild(heart);
+
+    setTimeout(() => heart.remove(), 13000);
+}
+
+setInterval(createFloatingHeart, 350);
+
+// Create a firework explosion
+function explode(x, y, count, heartMode = false) {
+    const color = randomColor();
+
+    for (let i = 0; i < count; i++) {
+        const angle = random(0, Math.PI * 2);
+        const speed = random(1.5, 6);
+
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: random(0.008, 0.018),
+            size: heartMode ? random(9, 18) : random(2, 4),
+            color: heartMode ? randomColor() : color,
+            heart: heartMode
+        });
+    }
+}
+
+// Draw a heart particle
+function drawHeart(x, y, size, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(size / 20, size / 20);
+
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, 5);
+    ctx.bezierCurveTo(-18, -5, -8, -16, 0, -7);
+    ctx.bezierCurveTo(8, -16, 18, -5, 0, 5);
+    ctx.fill();
+
+    ctx.restore();
+}
+
+// Animate fireworks and heart particles
+function animate() {
+    ctx.clearRect(0, 0, width, height);
+
+    particles = particles.filter(p => p.life > 0);
+
+    particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.985;
+        p.vy += 0.025;
+        p.life -= p.decay;
+
+        ctx.globalAlpha = Math.max(0, p.life);
+
+        if (p.heart) {
+            drawHeart(p.x, p.y, p.size, p.color);
+        } else {
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    });
+
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+// Continuous fireworks
+function launchFirework() {
+    const x = random(width * 0.05, width * 0.95);
+    const y = random(height * 0.08, height * 0.65);
+
+    explode(x, y, 65);
+}
+
+launchFirework();
+
+setInterval(launchFirework, 900);
+
+// Show the button after the greeting
+setTimeout(() => {
+    nextButton.classList.add("visible");
+}, 2500);
+
+// Reveal the romantic message
+nextButton.addEventListener("click", () => {
+    if (showMessage) return;
+
+    showMessage = true;
+
+    nextButton.disabled = true;
+    nextButton.style.visibility = "hidden";
+
+    // Explode every letter into hearts
+    const letters = document.querySelectorAll(".letter");
+
+    letters.forEach((letter, index) => {
+        const rect = letter.getBoundingClientRect();
+
+        setTimeout(() => {
+            explode(
+                rect.left + rect.width / 2,
+                rect.top + rect.height / 2,
+                25,
+                true
+            );
+
+            letter.style.visibility = "hidden";
+        }, index * 65);
+    });
+
+    // Reveal the message after the explosion
+    setTimeout(() => {
+        greeting.style.display = "none";
+        nextButton.style.display = "none";
+        message.style.display = "block";
+
+        explode(width / 2, height / 3, 120, true);
+
+    }, 1400);
+});
+</script>
+
+</body>
+</html>
