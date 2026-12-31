@@ -1,10 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy New Year 💜</title>
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Happy New Year! 💜</title>
 
 <style>
 * {
@@ -13,18 +14,16 @@
 
 body {
     margin: 0;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(
-        135deg, #e6d5fa, #cbb6f0, #f8d6e8
-    );
     font-family: Georgia, serif;
-    overflow: hidden;
+    background: #e6d6f4;
+    color: #614478;
+    overflow-x: hidden;
 }
 
-#fireworks, #hearts {
+/* BACKGROUND EFFECTS */
+
+#fireworks,
+#hearts {
     position: fixed;
     inset: 0;
     width: 100%;
@@ -33,120 +32,18 @@ body {
 }
 
 #fireworks {
-    z-index: 2;
+    z-index: 1;
 }
 
 #hearts {
-    z-index: 1;
+    z-index: 2;
     overflow: hidden;
-}
-
-.card {
-    position: relative;
-    z-index: 3;
-    width: min(88vw, 600px);
-    min-height: min(75vh, 760px);
-    padding: 45px 30px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    border-radius: 25px;
-    background: rgba(255, 248, 255, 0.88);
-    border: 2px solid rgba(255,255,255,0.8);
-    box-shadow: 0 15px 60px rgba(95, 56, 135, 0.25);
-    backdrop-filter: blur(8px);
-}
-
-#greeting {
-    color: #7945a5;
-    font-size: clamp(42px, 8vw, 78px);
-    line-height: 1.2;
-    text-shadow: 0 0 18px #d7a7ff;
-    animation: appear 1.8s ease both;
-}
-
-.letter {
-    display: inline-block;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: scale(0.5);
-        filter: blur(10px);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-        filter: blur(0);
-    }
-}
-
-#nextButton {
-    margin-top: 35px;
-    padding: 13px 38px;
-    font-size: 22px;
-    font-family: Georgia, serif;
-    color: white;
-    background: linear-gradient(135deg, #a16ad5, #d979ae);
-    border: none;
-    border-radius: 30px;
-    cursor: pointer;
-    box-shadow: 0 5px 18px rgba(150, 75, 180, 0.35);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.8s, transform 0.3s;
-}
-
-#nextButton.visible {
-    opacity: 1;
-    visibility: visible;
-}
-
-#nextButton:hover {
-    transform: scale(1.08);
-}
-
-#message {
-    display: none;
-    color: #714487;
-    font-size: clamp(20px, 4vw, 29px);
-    line-height: 1.7;
-    animation: reveal 1.5s ease both;
-}
-
-#message h2 {
-    color: #b14d88;
-    font-size: 1.5em;
-    margin: 0 0 20px;
-}
-
-#message p {
-    margin: 0;
-}
-
-#message .love {
-    color: #c14e8e;
-    font-weight: bold;
-}
-
-@keyframes reveal {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
 .floating-heart {
     position: absolute;
-    bottom: -50px;
-    animation: floatUp linear infinite;
+    bottom: -70px;
+    animation: floatUp linear forwards;
 }
 
 @keyframes floatUp {
@@ -154,30 +51,249 @@ body {
         transform: translateY(0) rotate(0deg);
         opacity: 0;
     }
-    10% {
-        opacity: 0.7;
+
+    15% {
+        opacity: 0.85;
     }
-    90% {
-        opacity: 0.5;
-    }
+
     100% {
-        transform: translateY(-115vh) rotate(360deg);
+        transform: translateY(-120vh) rotate(35deg);
         opacity: 0;
     }
 }
 
-@media (max-width: 480px) {
-    .card {
-        width: 92vw;
-        min-height: 75vh;
-        padding: 30px 20px;
+/* PAGES */
+
+.page {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 15px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* OPENING PAGE */
+
+#firstPage {
+    background:
+        radial-gradient(
+            ellipse at 20% 15%,
+            #f7edff,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 85% 85%,
+            #c5a6e4,
+            transparent 55%
+        ),
+        #e1cef2;
+}
+
+/* FLORAL BACKGROUND */
+
+.floral-background {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0.85;
+}
+
+.floral-background svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* GREETING CARD */
+
+.greeting {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    width: min(650px, 100%);
+    padding: 40px 20px;
+    border-radius: 18px;
+    background: rgba(249, 239, 255, 0.88);
+    border: 3px double #b48bce;
+    box-shadow: 0 10px 35px #9472b333;
+}
+
+h1 {
+    font-size: clamp(38px, 8vw, 75px);
+    color: #8754aa;
+    margin: 10px 0 25px;
+    text-shadow: 0 2px 10px #d4b5ed;
+}
+
+.greeting-photo,
+#letterPhoto {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+}
+
+.greeting-photo {
+    animation: bounce 2.5s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+button {
+    display: block;
+    margin: 25px auto 0;
+    padding: 13px 35px;
+    border: 1px solid #8556a5;
+    border-radius: 30px;
+    background: #9967bd;
+    color: white;
+    font: 19px Georgia, serif;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #8051a5;
+}
+
+/* LETTER PAGE */
+
+#letterPage {
+    background: #e5d4f3;
+}
+
+.letter {
+    position: relative;
+    z-index: 3;
+    width: min(740px, 100%);
+    min-height: 550px;
+    padding: 85px 45px 70px;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at top left,
+            #e9d7f4,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at bottom right,
+            #e5cfee,
+            transparent 45%
+        ),
+        #fff9fd;
+    border: 5px double #b994cc;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px #76528d33;
+}
+
+.letter::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid #c9afd7;
+    pointer-events: none;
+}
+
+.letter-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+#letterPhoto {
+    width: 135px;
+    height: 135px;
+    margin-bottom: 12px;
+}
+
+#message {
+    font-size: clamp(19px, 3.5vw, 25px);
+    line-height: 1.8;
+    color: #604273;
+    white-space: pre-wrap;
+}
+
+#message.typing::after {
+    content: "|";
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+#winkSection {
+    margin: 12px 0;
+    font-size: 22px;
+    font-style: italic;
+}
+
+#winkPhoto {
+    width: 95px;
+    height: 95px;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+#signature {
+    margin-top: 25px;
+    font-size: 22px;
+    font-style: italic;
+    color: #8754aa;
+}
+
+/* HEART EXPLOSION */
+
+.burst-heart {
+    position: fixed;
+    z-index: 10;
+    pointer-events: none;
+    animation: burst 1.8s ease-out forwards;
+}
+
+@keyframes burst {
+    from {
+        transform: translate(0,0) scale(0.5);
+        opacity: 1;
+    }
+
+    to {
+        transform:
+            translate(var(--x), var(--y))
+            rotate(180deg) scale(1.3);
+        opacity: 0;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .letter {
+        padding: 65px 23px 55px;
+    }
+
+    .greeting-photo,
+    #letterPhoto {
+        width: 110px;
+        height: 110px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
+    .floating-heart,
+    .greeting-photo,
+    .burst-heart {
+        animation: none;
     }
 }
 </style>
@@ -188,116 +304,551 @@ body {
 <canvas id="fireworks"></canvas>
 <div id="hearts"></div>
 
-<div class="card">
+<!-- FLORAL ILLUSTRATION DEFINITIONS -->
 
-    <div id="greeting"></div>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="0" height="0"
+     style="position:absolute">
 
-    <button id="nextButton">Next? 💌</button>
+<defs>
 
-    <div id="message">
-        <h2>5 years? Already? 💜</h2>
+    <!-- Watercolor-style flower -->
 
-        <p>
-            I enjoyed so much of your company to the point
-            that I couldn't notice the time that passed by.
-            <br><br>
-            What a wonderful ride it has been.
-            <br><br>
-            Here's to us making our wishes come true.
-            <br><br>
-            <span class="love">I love you!</span>
-            <br>
-            Happy New Year! 💗
-        </p>
+    <g id="flower">
+        <g fill="#b78bd1" opacity="0.85">
+            <ellipse cx="0" cy="-13" rx="10" ry="15"/>
+            <ellipse cx="0" cy="-13" rx="10" ry="15"
+                     transform="rotate(60)"/>
+            <ellipse cx="0" cy="-13" rx="10" ry="15"
+                     transform="rotate(120)"/>
+            <ellipse cx="0" cy="-13" rx="10" ry="15"
+                     transform="rotate(180)"/>
+            <ellipse cx="0" cy="-13" rx="10" ry="15"
+                     transform="rotate(240)"/>
+            <ellipse cx="0" cy="-13" rx="10" ry="15"
+                     transform="rotate(300)"/>
+        </g>
+
+        <circle r="8" fill="#e3c6ef"/>
+        <circle r="4.5" fill="#d6ac65"/>
+    </g>
+
+    <g id="pinkFlower">
+        <g fill="#dfafc9" opacity="0.9">
+            <ellipse cx="0" cy="-11" rx="9" ry="13"/>
+            <ellipse cx="0" cy="-11" rx="9" ry="13"
+                     transform="rotate(72)"/>
+            <ellipse cx="0" cy="-11" rx="9" ry="13"
+                     transform="rotate(144)"/>
+            <ellipse cx="0" cy="-11" rx="9" ry="13"
+                     transform="rotate(216)"/>
+            <ellipse cx="0" cy="-11" rx="9" ry="13"
+                     transform="rotate(288)"/>
+        </g>
+
+        <circle r="5" fill="#e4c37c"/>
+    </g>
+
+    <!-- Floral bouquet -->
+
+    <g id="bouquet">
+
+        <g fill="none" stroke="#829a83"
+           stroke-width="3">
+            <path d="M15 15 Q40 75 105 150"/>
+            <path d="M30 10 Q75 50 150 95"/>
+            <path d="M10 40 Q30 95 70 155"/>
+        </g>
+
+        <g fill="#a3b69c">
+            <ellipse cx="42" cy="73" rx="9" ry="23"
+                     transform="rotate(-40 42 73)"/>
+            <ellipse cx="65" cy="92" rx="9" ry="23"
+                     transform="rotate(40 65 92)"/>
+            <ellipse cx="90" cy="60" rx="9" ry="23"
+                     transform="rotate(50 90 60)"/>
+            <ellipse cx="35" cy="112" rx="8" ry="20"
+                     transform="rotate(-35 35 112)"/>
+            <ellipse cx="115" cy="90" rx="8" ry="20"
+                     transform="rotate(50 115 90)"/>
+            <ellipse cx="75" cy="120" rx="8" ry="20"
+                     transform="rotate(-45 75 120)"/>
+        </g>
+
+        <use href="#flower"
+             transform="translate(25 28) scale(1.1)"/>
+        <use href="#pinkFlower"
+             transform="translate(65 25) scale(0.9)"/>
+        <use href="#flower"
+             transform="translate(20 75) scale(0.8)"/>
+        <use href="#pinkFlower"
+             transform="translate(105 48) scale(0.8)"/>
+        <use href="#flower"
+             transform="translate(55 105) scale(0.7)"/>
+        <use href="#flower"
+             transform="translate(140 80) scale(0.6)"/>
+
+    </g>
+
+    <!-- Floral stationery pattern -->
+
+    <pattern id="floralPattern"
+             width="280" height="260"
+             patternUnits="userSpaceOnUse">
+
+        <use href="#bouquet"
+             transform="translate(-20 -15) scale(0.8)"
+             opacity="0.6"/>
+
+        <use href="#bouquet"
+             transform="translate(285 265)
+                        rotate(180) scale(0.8)"
+             opacity="0.6"/>
+
+    </pattern>
+
+</defs>
+</svg>
+
+<!-- PAGE 1 -->
+
+<section id="firstPage" class="page">
+
+    <div class="floral-background">
+        <svg xmlns="http://www.w3.org/2000/svg">
+            <rect width="100%" height="100%"
+                  fill="url(#floralPattern)"/>
+        </svg>
     </div>
 
-</div>
+    <div class="greeting">
+
+        <h1>Happy New Year! 💜</h1>
+
+        <img class="greeting-photo"
+             src="./images/smile.png"
+             alt="Smiling photo">
+
+        <button onclick="openLetter()">
+            Next?
+        </button>
+
+    </div>
+
+</section>
+
+<!-- PAGE 2 -->
+
+<section id="letterPage" class="page" hidden>
+
+    <div class="floral-background">
+        <svg xmlns="http://www.w3.org/2000/svg">
+            <rect width="100%" height="100%"
+                  fill="url(#floralPattern)"/>
+        </svg>
+    </div>
+
+    <article class="letter">
+
+        <!-- Floral corners -->
+
+        <svg style="position:absolute;top:0;left:0;
+                    width:140px;height:140px;"
+             viewBox="0 0 165 165">
+            <use href="#bouquet"/>
+        </svg>
+
+        <svg style="position:absolute;top:0;right:0;
+                    width:140px;height:140px;
+                    transform:scaleX(-1);"
+             viewBox="0 0 165 165">
+            <use href="#bouquet"/>
+        </svg>
+
+        <svg style="position:absolute;bottom:0;left:0;
+                    width:140px;height:140px;
+                    transform:scaleY(-1);"
+             viewBox="0 0 165 165">
+            <use href="#bouquet"/>
+        </svg>
+
+        <svg style="position:absolute;bottom:0;right:0;
+                    width:140px;height:140px;
+                    transform:scale(-1);"
+             viewBox="0 0 165 165">
+            <use href="#bouquet"/>
+        </svg>
+
+        <div class="letter-content">
+
+            <img id="letterPhoto"
+                 src="./images/happy.png"
+                 alt="Personal photo">
+
+            <div id="message"></div>
+
+            <div id="winkSection" hidden>
+                <img id="winkPhoto"
+                     src="./images/wink.png"
+                     alt="Winking photo">
+                *wink* *wink*
+            </div>
+
+            <div id="signature" hidden>
+                With love,<br>
+                Crysler 💜
+            </div>
+
+        </div>
+
+    </article>
+
+</section>
 
 <script>
-const canvas = document.getElementById("fireworks");
-const ctx = canvas.getContext("2d");
 
-const greeting = document.getElementById("greeting");
-const nextButton = document.getElementById("nextButton");
-const message = document.getElementById("message");
+/* ==================================
+   YOUR EXACT ORIGINAL MESSAGE
+================================== */
 
-const colors = [
-    "#ff69b4",
-    "#d896ff",
-    "#ffd700",
-    "#ffffff",
-    "#ff9ed2",
-    "#b388ff"
-];
+const originalMessage =
+"5 years? Already? Where do I start? I think I got lucky. With you I'm always happy. Every now and then you're always on my mind. I still can't believe that you are mine. *wink* *wink* I will always love our time together whether going to the mall, finding great restaurants, trying out new coffee spots, or even doing nothing. As long as it's with you, as long as I'm with you. Looking forward to more adventures with you! Here's to us making our dreams come true. I love you! Happy New Year!";
 
-let particles = [];
-let width, height;
-let showMessage = false;
+/* ==================================
+   PHOTO FILES
+================================== */
 
-function resize() {
-    width = window.innerWidth;
-    height = window.innerHeight;
+const photos = {
+    smile: "./images/smile.png",
+    happy: "./images/happy.png",
+    pout: "./images/pout.png",
+    surprised: "./images/surprised.png",
+    wink: "./images/wink.png",
+    kiss: "./images/kiss.png"
+};
 
-    canvas.width = width;
-    canvas.height = height;
+const firstPage =
+    document.getElementById("firstPage");
+
+const letterPage =
+    document.getElementById("letterPage");
+
+const message =
+    document.getElementById("message");
+
+const letterPhoto =
+    document.getElementById("letterPhoto");
+
+const winkSection =
+    document.getElementById("winkSection");
+
+const signature =
+    document.getElementById("signature");
+
+const reducedMotion =
+    window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+let started = false;
+
+function wait(ms) {
+    return new Promise(resolve =>
+        setTimeout(resolve, ms)
+    );
 }
 
-window.addEventListener("resize", resize);
-resize();
+/* ==================================
+   OPEN THE LETTER
+================================== */
 
-function random(min, max) {
-    return Math.random() * (max - min) + min;
+async function openLetter() {
+
+    if (started) return;
+
+    started = true;
+
+    firstPage.hidden = true;
+    letterPage.hidden = false;
+
+    window.scrollTo(0, 0);
+
+    await wait(500);
+
+    await startTypewriter();
 }
 
-function randomColor() {
-    return colors[Math.floor(Math.random() * colors.length)];
-}
+/* ==================================
+   CONTINUOUS TYPEWRITER
+================================== */
 
-// Create the greeting with individual letters
-function createGreeting() {
-    const words = ["Happy", "New", "Year"];
+async function startTypewriter() {
 
-    words.forEach((word, index) => {
-        if (index > 0) {
-            greeting.appendChild(document.createElement("br"));
+    message.textContent = "";
+    message.classList.add("typing");
+
+    const winkText = "*wink* *wink*";
+    const winkIndex =
+        originalMessage.indexOf(winkText);
+
+    const loveIndex =
+        originalMessage.indexOf("I love you!");
+
+    const loveEnd =
+        loveIndex + "I love you!".length;
+
+    const photoChanges = [
+        {
+            index: 0,
+            photo: photos.surprised
+        },
+        {
+            index: originalMessage.indexOf(
+                "I think I got lucky."
+            ),
+            photo: photos.happy
+        },
+        {
+            index: originalMessage.indexOf(
+                "With you I'm always happy."
+            ),
+            photo: photos.smile
+        },
+        {
+            index: originalMessage.indexOf(
+                "I still can't believe"
+            ),
+            photo: photos.pout
+        },
+        {
+            index: originalMessage.indexOf(
+                "I will always love"
+            ),
+            photo: photos.happy
+        },
+        {
+            index: loveIndex,
+            photo: photos.kiss
+        }
+    ];
+
+    let i = 0;
+
+    while (i < originalMessage.length) {
+
+        const change = photoChanges.find(
+            item => item.index === i
+        );
+
+        if (change) {
+            letterPhoto.src = change.photo;
         }
 
-        for (const character of word) {
-            const span = document.createElement("span");
-            span.className = "letter";
-            span.textContent = character;
-            greeting.appendChild(span);
+        /* Show the wink photo beside
+           the wink words. */
+
+        if (i === winkIndex) {
+
+            message.textContent =
+                originalMessage.slice(0, i);
+
+            winkSection.hidden = false;
+
+            await wait(1000);
+
+            i += winkText.length;
+
+            continue;
         }
-    });
+
+        message.textContent =
+            originalMessage.slice(0, i + 1);
+
+        i++;
+
+        if (i === loveEnd) {
+            heartBurst();
+        }
+
+        /* Keep the typing visible */
+
+        if (i % 25 === 0) {
+            const rect =
+                message.getBoundingClientRect();
+
+            if (rect.bottom > window.innerHeight - 35) {
+                message.scrollIntoView({
+                    block: "end",
+                    behavior: "smooth"
+                });
+            }
+        }
+
+        if (!reducedMotion) {
+            await wait(35);
+        }
+    }
+
+    message.classList.remove("typing");
+
+    signature.hidden = false;
+
+    heartBurst();
 }
 
-createGreeting();
+/* ==================================
+   FLOATING HEARTS
+================================== */
 
-// Floating background hearts
-function createFloatingHeart() {
-    const heart = document.createElement("span");
+const heartsContainer =
+    document.getElementById("hearts");
+
+function createHeart() {
+
+    if (reducedMotion) return;
+
+    const heart =
+        document.createElement("div");
 
     heart.className = "floating-heart";
-    heart.textContent = "♥";
-    heart.style.left = random(0, 100) + "vw";
-    heart.style.fontSize = random(15, 38) + "px";
-    heart.style.color = randomColor();
-    heart.style.animationDuration = random(6, 12) + "s";
 
-    document.getElementById("hearts").appendChild(heart);
+    const options = [
+        "💜", "💕", "💗", "💖", "🤍"
+    ];
 
-    setTimeout(() => heart.remove(), 13000);
+    heart.textContent =
+        options[
+            Math.floor(Math.random() * options.length)
+        ];
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        12 + Math.random() * 32 + "px";
+
+    const duration =
+        6 + Math.random() * 7;
+
+    heart.style.animationDuration =
+        duration + "s";
+
+    heartsContainer.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, duration * 1000);
 }
 
-setInterval(createFloatingHeart, 350);
+setInterval(createHeart, 500);
 
-// Create a firework explosion
-function explode(x, y, count, heartMode = false) {
-    const color = randomColor();
+/* ==================================
+   HEART EXPLOSION
+================================== */
 
-    for (let i = 0; i < count; i++) {
-        const angle = random(0, Math.PI * 2);
-        const speed = random(1.5, 6);
+function heartBurst() {
+
+    if (reducedMotion) return;
+
+    for (let i = 0; i < 65; i++) {
+
+        const heart =
+            document.createElement("div");
+
+        heart.className = "burst-heart";
+
+        const options = [
+            "💜", "💕", "💗", "💖"
+        ];
+
+        heart.textContent =
+            options[
+                Math.floor(
+                    Math.random() * options.length
+                )
+            ];
+
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+
+        heart.style.fontSize =
+            15 + Math.random() * 30 + "px";
+
+        const angle =
+            Math.random() * Math.PI * 2;
+
+        const distance =
+            100 + Math.random() * 400;
+
+        heart.style.setProperty(
+            "--x",
+            Math.cos(angle) * distance + "px"
+        );
+
+        heart.style.setProperty(
+            "--y",
+            Math.sin(angle) * distance + "px"
+        );
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 1800);
+    }
+}
+
+/* ==================================
+   FIREWORKS WITHOUT VIDEO
+================================== */
+
+const canvas =
+    document.getElementById("fireworks");
+
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+resizeCanvas();
+
+function firework() {
+
+    if (reducedMotion) return;
+
+    const x =
+        Math.random() * canvas.width;
+
+    const y =
+        Math.random() * canvas.height * 0.55;
+
+    const colors = [
+        "#b16be0",
+        "#ffffff",
+        "#e5a9ff",
+        "#f8b9df",
+        "#ffd68a",
+        "#c294ef"
+    ];
+
+    const color =
+        colors[
+            Math.floor(Math.random() * colors.length)
+        ];
+
+    for (let i = 0; i < 85; i++) {
+
+        const angle =
+            Math.random() * Math.PI * 2;
+
+        const speed =
+            1 + Math.random() * 5;
 
         particles.push({
             x: x,
@@ -305,115 +856,77 @@ function explode(x, y, count, heartMode = false) {
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
             life: 1,
-            decay: random(0.008, 0.018),
-            size: heartMode ? random(9, 18) : random(2, 4),
-            color: heartMode ? randomColor() : color,
-            heart: heartMode
+            color: color,
+            size: 1.5 + Math.random() * 2
         });
     }
 }
 
-// Draw a heart particle
-function drawHeart(x, y, size, color) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(size / 20, size / 20);
+function animateFireworks() {
 
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.moveTo(0, 5);
-    ctx.bezierCurveTo(-18, -5, -8, -16, 0, -7);
-    ctx.bezierCurveTo(8, -16, 18, -5, 0, 5);
-    ctx.fill();
-
-    ctx.restore();
-}
-
-// Animate fireworks and heart particles
-function animate() {
-    ctx.clearRect(0, 0, width, height);
-
-    particles = particles.filter(p => p.life > 0);
+    ctx.clearRect(
+        0, 0, canvas.width, canvas.height
+    );
 
     particles.forEach(p => {
+
         p.x += p.vx;
         p.y += p.vy;
+
         p.vx *= 0.985;
         p.vy += 0.025;
-        p.life -= p.decay;
 
-        ctx.globalAlpha = Math.max(0, p.life);
+        p.life -= 0.012;
 
-        if (p.heart) {
-            drawHeart(p.x, p.y, p.size, p.color);
-        } else {
+        if (p.life > 0) {
+
+            ctx.globalAlpha = p.life;
             ctx.fillStyle = p.color;
+
             ctx.beginPath();
-            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+
+            ctx.arc(
+                p.x,
+                p.y,
+                p.size,
+                0,
+                Math.PI * 2
+            );
+
             ctx.fill();
         }
     });
 
     ctx.globalAlpha = 1;
-    requestAnimationFrame(animate);
+
+    particles =
+        particles.filter(p => p.life > 0);
+
+    requestAnimationFrame(animateFireworks);
 }
 
-animate();
+setInterval(firework, 1300);
 
-// Continuous fireworks
-function launchFirework() {
-    const x = random(width * 0.05, width * 0.95);
-    const y = random(height * 0.08, height * 0.65);
+animateFireworks();
+firework();
 
-    explode(x, y, 65);
-}
+/* ==================================
+   IMAGE ERROR CHECK
+================================== */
 
-launchFirework();
+document.querySelectorAll("img").forEach(img => {
 
-setInterval(launchFirework, 900);
+    img.addEventListener("error", () => {
 
-// Show the button after the greeting
-setTimeout(() => {
-    nextButton.classList.add("visible");
-}, 2500);
+        console.error(
+            "Image could not be loaded:",
+            img.src
+        );
 
-// Reveal the romantic message
-nextButton.addEventListener("click", () => {
-    if (showMessage) return;
-
-    showMessage = true;
-
-    nextButton.disabled = true;
-    nextButton.style.visibility = "hidden";
-
-    // Explode every letter into hearts
-    const letters = document.querySelectorAll(".letter");
-
-    letters.forEach((letter, index) => {
-        const rect = letter.getBoundingClientRect();
-
-        setTimeout(() => {
-            explode(
-                rect.left + rect.width / 2,
-                rect.top + rect.height / 2,
-                25,
-                true
-            );
-
-            letter.style.visibility = "hidden";
-        }, index * 65);
     });
 
-    // Reveal the message after the explosion
-    setTimeout(() => {
-        greeting.style.display = "none";
-        nextButton.style.display = "none";
-        message.style.display = "block";
-
-        explode(width / 2, height / 3, 120, true);
-
-    }, 1400);
 });
+
 </script>
 
 </body>
